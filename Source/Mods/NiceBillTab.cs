@@ -4,8 +4,9 @@ using Verse;
 namespace MultiplayerNiceBillTabPatch.Source.Mods;
 
 /// <summary>
-///     Multiplayer patch for Nice Bill Tab by Andromeda, Last Update: 17 Jun @ 7:16pm 2026
-///     https://steamcommunity.com/sharedfiles/filedetails/?id=3520130671
+///     Multiplayer patch for Nice Bill Tab by Andromeda,
+///     Last Update: 17 Jun @ 7:16pm 2026
+///     <see href="https://steamcommunity.com/sharedfiles/filedetails/?id=3520130671" />
 ///     Follows the rwmt/Multiplayer-Compatibility pattern: UI event handlers are
 ///     Harmony-prefixed and redirected into [MpCompatSyncMethod] workers that only
 ///     touch game state, so every client executes the same mutation.
@@ -32,7 +33,7 @@ namespace MultiplayerNiceBillTabPatch.Source.Mods;
 [MpCompatFor("Andromeda.NiceBillTab")]
 public partial class NiceBillTab
 {
-    internal const string LogPrefix = "[Multiplayer Nice Bill Tab Patch]";
+    private const string LogPrefix = "[Multiplayer Nice Bill Tab Patch]";
 
     public NiceBillTab(ModContentPack content)
     {
@@ -44,6 +45,8 @@ public partial class NiceBillTab
         Log.Message($"{LogPrefix} Initializing...");
 
         MpCompatPatchLoader.LoadPatch(this);
+
+        PatchUnfinishedCancelGizmo();
 
         Log.Message($"{LogPrefix} Initialized.");
     }
